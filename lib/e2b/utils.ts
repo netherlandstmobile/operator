@@ -3,13 +3,13 @@
 import { Sandbox } from "@e2b/desktop";
 import { resolution } from "./tool";
 
-// Pobierz klucz API E2B ze zmiennej środowiskowej
-const E2B_API_KEY = process.env.E2B_API_KEY;
+// Pobierz klucz API E2B ze stałej
+const E2B_API_KEY = "e2b_6f718fcb928ee85abfe16b28ebecc6724d704727";
 
 export const getDesktop = async (id?: string) => {
   try {
     if (!E2B_API_KEY) {
-      throw new Error("E2B_API_KEY environment variable is required. Please set it in your .env file.");
+      throw new Error("E2B API key is required.");
     }
     console.log(`[DEBUG] getDesktop called with id: ${id}`);
     if (id) {
