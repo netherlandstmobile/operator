@@ -3,6 +3,8 @@ import { UIMessage } from "ai";
 import { killDesktop, getDesktop } from "@/lib/e2b/utils";
 import { prunedMessages } from "@/lib/utils";
 
+const GEMINI_API_KEY = "AIzaSyAs22O1qE0iTGQVMnghzrLI75E4K8H6qj4";
+
 // Disable caching for streaming route
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -166,14 +168,7 @@ export async function POST(req: Request) {
     const { messages, sandboxId }: { messages: UIMessage[]; sandboxId: string | null } =
       await req.json();
     
-    if (!process.env.GEMINI_API_KEY) {
-      return new Response(JSON.stringify({ error: 'GEMINI_API_KEY is required' }), {
-        status: 400,
-        headers: { 'Content-Type': 'application/json' }
-      });
-    }
-    
-    const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
+    const genAI = new GoogleGenerativeAI(GEMINI_API_KEY);
 
     const systemMessage = `You are Surf, a computer control assistant operating in an E2B sandbox environment.
 
@@ -339,7 +334,7 @@ Environment: Ubuntu 22.04 sandbox with Firefox, VS Code, LibreOffice, Python 3, 
                 { role: 'user', parts: [{ text: 'Hello' }] }
               ],
               generationConfig: {
-                temperature: 0.1, // Slightly higher to allow text generation
+                temperature: 0,
                 topP: 0.95,
                 maxOutputTokens: 8192,
                 candidateCount: 1
@@ -473,7 +468,7 @@ Environment: Ubuntu 22.04 sandbox with Firefox, VS Code, LibreOffice, Python 3, 
               // Add tool results to conversation
               if (toolResults.length > 0) {
                 conversationHistory.push({
-                  role: 'user',
+                  role: 'function',
                   parts: toolResults
                 });
                 
