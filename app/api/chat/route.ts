@@ -468,7 +468,7 @@ Environment: Ubuntu 22.04 sandbox with Firefox, VS Code, LibreOffice, Python 3, 
               // Add tool results to conversation
               if (toolResults.length > 0) {
                 conversationHistory.push({
-                  role: 'user',
+                  role: 'function',
                   parts: toolResults
                 });
                 
